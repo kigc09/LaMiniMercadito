@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head}"></head>
+<body id="pageCenter">
+    <div th:replace="~{fragments :: header-nav}"></div>
+
+    <main class="home-container">
+
+        <section class="welcome-banner">
+
+            <div class="welcome-content">
+
+            <span class="welcome-label">
+                ✦ Creado para pequeños negocios
+            </span>
+
+                <h1>
+                    Pequeños negocios.
+                    <span>Grandes oportunidades.</span>
+                </h1>
+
+                <p>
+                    Bienvenido a tu sistema de punto de venta.
+                    Una solución sencilla para los pequeños
+                    comercios y emprendedores de Latinoamérica.
+                </p>
+
+                <a href="/login" class="welcome-btn">
+                    Comenzar ahora &rarr;
+                </a>
+
+                <div class="welcome-benefits">
+                    <span>✓ Simple</span>
+                    <span>✓ Práctico</span>
+                    <span>✓ Sin complicaciones</span>
+                </div>
+
+            </div>
+
+            <div class="welcome-image">
+                <img src="/images/pos-dashboard.png"
+                     alt="Sistema de punto de venta">
+            </div>
+
+        </section>
+
+        <section class="features-section">
+
+            <div class="section-heading">
+                <span>TODO LO QUE NECESITAS</span>
+
+                <h2>Tu negocio, en un solo lugar.</h2>
+
+                <p>
+                    Menos complicaciones, más tiempo para crecer.
+                </p>
+            </div>
+
+            <div class="features-container">
+
+                <article class="feature-card">
+                    <div class="feature-icon">
+                        <i data-lucide="shopping-cart"></i>
+                    </div>
+                    <h3>Ventas</h3>
+                    <p>
+                        Registra cada venta de forma rápida
+                        y sencilla.
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">
+                        <i data-lucide="package"></i>
+                    </div>
+                    <h3>Productos</h3>
+                    <p>
+                        Organiza tus productos, categorías
+                        y precios.
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">
+                        <i data-lucide="chart-no-axes-combined"></i>
+                    </div>
+                    <h3>Inventario</h3>
+                    <p>
+                        Mantén el control de tus existencias.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <p class="home-slogan">
+            Porque los pequeños negocios también
+            merecen grandes herramientas.
+        </p>
+
+    </main>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        lucide.createIcons();
+    </script>
+    <footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

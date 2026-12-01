@@ -8,18 +8,107 @@
     <link rel="stylesheet" th:href="@{/style.css}">
 </head>
 <body>
-<div th:fragment="header-nav">
-    <header><h1>Mini Registration</h1></header>
-    <nav>
-        <a th:href="@{/}">Home</a>
-        <a th:href="@{/list}">Productos</a>
-        <a th:href="@{/register}">Registrar Productos</a>
-    </nav>
+
+<div th:fragment="header-nav" class="header-nav-container">
+
+    <header class="navbar">
+
+        <a th:href="@{/}" class="brand">
+
+            <div class="brand-icon">
+                <i data-lucide="store"></i>
+            </div>
+
+            <div class="brand-text">
+                <h1>Mi Negocio <span>POS</span></h1>
+                <small>Crece con nosotros</small>
+            </div>
+
+        </a>
+
+        <nav class="nav-links">
+
+            <a th:href="@{/}">
+                <i data-lucide="house"></i>
+                Inicio
+            </a>
+
+            <a th:href="@{/products}">
+                <i data-lucide="package"></i>
+                Productos
+            </a>
+
+            <a th:href="@{/sales}">
+                <i data-lucide="shopping-cart"></i>
+                Ventas
+            </a>
+
+            <a th:href="@{/inventory}">
+                <i data-lucide="clipboard-list"></i>
+                Inventario
+            </a>
+
+        </nav>
+
+        <div class="nav-actions">
+
+            <a th:href="@{/login}" class="login-btn">
+                <i data-lucide="user-round"></i>
+                Iniciar sesión
+            </a>
+
+        </div>
+
+    </header>
+
 </div>
 
-<footer th:fragment="footer">
-    &copy; Mini Registration 2024<br>
-    <a href="mailto:info@miniregistration.com">Contact Us</a>
+
+
+<footer th:fragment="footer" class="site-footer">
+    <div class="footer-container">
+        <div class="footer-brand">
+            <div class="footer-logo">
+                <i data-lucide="store"></i>
+                <h2>Mi Negocio <span>POS</span></h2>
+            </div>
+            <p>
+                Un sistema sencillo, creado para pequeños
+                negocios y emprendedores de Latinoamérica.
+            </p>
+        </div>
+
+        <div class="footer-links">
+            <h3>Explorar</h3>
+            <a th:href="@{/}">Inicio</a>
+            <a th:href="@{/products}">Productos</a>
+            <a th:href="@{/sales}">Ventas</a>
+            <a th:href="@{/inventory}">Inventario</a>
+        </div>
+
+        <div class="footer-mission">
+            <h3>Nuestro propósito</h3>
+            <p>
+                Impulsando el crecimiento de los
+                pequeños negocios.
+            </p>
+            <div class="footer-love">
+                <i data-lucide="heart"></i>
+                <span>Hecho para Latinoamérica</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>
+            &copy; 2026 Mi Negocio POS.
+            Todos los derechos reservados.
+        </p>
+        <p class="footer-slogan">
+            Pequeños negocios. Grandes oportunidades.
+        </p>
+    </div>
 </footer>
+
 </body>
 </html>
