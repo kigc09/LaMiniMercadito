@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"
+    xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head">
+    <meta charset="UTF-8">
+    <title th:text="'Mini Registration :: ' + ${pageTitle ?: 'Home'}">Title</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div th:fragment="header-nav">
+    <header><h1>Mini Registration</h1></header>
+    <nav>
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/list}">Productos</a>
+        <a th:href="@{/register}">Registrar Productos</a>
+    </nav>
+</div>
+
+<footer th:fragment="footer">
+    &copy; Mini Registration 2024<br>
+    <a href="mailto:info@miniregistration.com">Contact Us</a>
+</footer>
+</body>
+</html>
