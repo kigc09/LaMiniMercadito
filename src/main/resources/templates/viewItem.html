@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments :: head}"></head>
+
+<body id="pageCenter">
+
+<div th:replace="~{fragments :: header-nav}"></div>
+
+<main class="product-view-container">
+
+  <a class="back-to-products" th:href="@{/list}">
+    ← Volver a la lista de productos
+  </a>
+
+  <div class="product-view-card">
+
+    <div class="product-details">
+
+      <p class="product-view-label">
+        Detalles del Producto
+      </p>
+
+      <h2 th:text="${current.name}">
+        Nombre del Producto
+      </h2>
+
+      <div class="product-detail-row">
+        <p>Categoría</p>
+
+        <span class="product-type"
+              th:text="${current.itemType}">
+                    Tipo
+                </span>
+      </div>
+
+      <div class="product-detail-row">
+        <p>Precio de venta</p>
+
+        <span class="product-view-price"
+              th:text="${current.price}">
+                    Precio
+                </span>
+      </div>
+
+    </div>
+
+    <aside class="imageRight">
+
+      <img th:if="${current.hasImage()}"
+           th:src="${current.image.getDataUri()}"
+           alt="Imagen del producto"/>
+
+      <img th:unless="${current.hasImage()}"
+           th:src="@{/Images/NoPhotoLarge.jpg}"
+           alt="Imagen no disponible"/>
+
+    </aside>
+
+  </div>
+
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+
+</body>
+</html>

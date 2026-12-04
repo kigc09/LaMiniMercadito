@@ -79,6 +79,10 @@ public class Item {
         this.image = image;
     }
 
+
+    public boolean hasImage() {
+        return image != null && image.getContents().length > 0;
+    }
     public String getDescription() {
         return description;
     }

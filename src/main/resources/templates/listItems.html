@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head}"></head>
+<body id="pageCenter">
+<div th:replace="~{fragments :: header-nav}" ></div>
+<main class="product-list-container">
+
+    <div class="product-list-header">
+        <h2 class="list-h2">Lista de Productos</h2>
+        <p>Consulta y administra los productos de tu negocio.</p>
+    </div>
+
+    <div class="empty-list"
+         th:if="${itemDB == null || itemDB.size() == 0}">
+        <p>No hay productos registrados en el sistema.</p>
+    </div>
+
+    <div class="product-grid-container"
+         th:unless="${itemDB == null || itemDB.size() == 0}">
+
+        <section class="product-box"
+                 th:each="entry : ${itemDB}"
+                 th:with="current=${itemDB[entry.key]}">
+
+            <img class="listItemImage"
+                 th:if="${current.hasImage()}"
+                 th:src="${current.image.getDataUri()}"
+                 alt="Imagen del producto"/>
+
+            <img class="listItemImage"
+                 th:unless="${current.hasImage()}"
+                 th:src="@{/Images/noimage.png}"
+                 alt="Imagen no disponible"/>
+
+            <h3>
+                <a th:href="@{'/view/current/'+${current.id}}"
+                   th:text="${current.name}">
+                    Nombre del Producto
+                </a>
+            </h3>
+
+            <p class="product-type"
+               th:text="${current.itemType}">
+                Tipo de Producto
+            </p>
+
+        </section>
+    </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

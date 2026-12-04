@@ -12,7 +12,7 @@ import java.util.UUID;
 public class ItemDB {
     private Map<UUID, Item> items = new HashMap<>();
 
-    private Map<UUID, Item> getItems(){
+    public Map<UUID, Item> getItems(){
         return items;
     }
 
